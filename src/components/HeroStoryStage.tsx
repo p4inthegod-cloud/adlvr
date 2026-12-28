@@ -41,17 +41,17 @@ export function HeroStoryStage() {
               <div className="text-[13.5px] leading-snug font-semibold">
                 Какой угол дал дешёвый лид?
               </div>
-              <div className="mt-2.5 space-y-1.5 text-[12px]">
+              <div className="mt-2.5 space-y-1.5 text-[11.5px]">
                 <div className="relative overflow-hidden rounded-[10px] bg-white/80 px-2.5 py-2">
                   <div className="absolute inset-y-0 left-0 w-[74%] bg-[#C8FF00]" />
-                  <div className="relative flex items-center justify-between font-semibold">
-                    <span>Прибор 485 µm</span>
+                  <div className="relative flex items-center justify-between gap-1 font-semibold whitespace-nowrap">
+                    <span>Прибор 485</span>
                     <span className="num-clean">3,4% CTR</span>
                   </div>
                 </div>
                 <div className="relative overflow-hidden rounded-[10px] bg-[#D8ECDC] px-2.5 py-2 text-[#4B5563]">
-                  <div className="relative flex items-center justify-between">
-                    <span>Общий баннер</span>
+                  <div className="relative flex items-center justify-between gap-1 whitespace-nowrap">
+                    <span>Старый фон</span>
                     <span className="num-clean">1,1% CTR</span>
                   </div>
                 </div>
