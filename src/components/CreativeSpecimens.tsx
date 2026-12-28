@@ -1,50 +1,57 @@
 const SPECIMENS = [
   {
     src: "/specimens/avtopodbor-140-md.jpg",
-    alt: "Рекламный макет автоподбора с показанием толщиномера 485 микрон",
+    alt: "Не купи битую под видом идеала — рекламный макет автоподбора",
     niche: "Автоподбор",
-    caption: "Крупный экран прибора с цифрой сразу доказывает экспертизу без лишних слов.",
+    lever: "Прибор 485 µm в кадре",
+    caption: "Крупный экран толщиномера мгновенно доказывает экспертизу без лишних слов.",
   },
   {
     src: "/specimens/audit-kvartiry-md.jpg",
-    alt: "Рекламный макет юридической проверки квартиры",
+    alt: "Не потеряйте квартиру из-за чужих долгов — макет проверки недвижимости",
     niche: "Недвижимость и право",
-    caption: "Контрастный цвет и штамп «0 рисков» моментально выделяют оффер в шумной ленте.",
+    lever: "Штамп «0 рисков»",
+    caption: "Плотный цвет и штамп на папке моментально выделяют оффер в шумной ленте.",
   },
   {
-    src: "/specimens/remont-bez-doplat-md.jpg",
-    alt: "Рекламный макет ремонта под ключ с фиксированной сметой",
-    niche: "Ремонт под ключ",
-    caption: "Закрываем главный страх клиента — рост сметы в процессе — прямо на первом экране.",
+    src: "/specimens/vetklinika-15min-md.jpg",
+    alt: "Ветклиника результат анализов за 15 минут на месте — рекламный макет",
+    niche: "Медицина и клиники",
+    lever: "Табло «15 мин»",
+    caption: "Светлая подача и точное время готовности снимают главную тревогу владельца.",
   },
   {
     src: "/specimens/dostavka-kitay-md.jpg",
-    alt: "Рекламный макет логистики и белой доставки из Китая за 14 дней",
+    alt: "Белая доставка из Китая за 14 дней — рекламный макет логистики",
     niche: "B2B-логистика",
-    caption: "Точный срок на физическом объекте цепляет взгляд предпринимателя за долю секунды.",
+    lever: "Пломба «14 дней»",
+    caption: "Конкретный срок и «белые документы» отсекают нецелевые клики ещё до перехода.",
   },
 ];
 
 export function CreativeSpecimens() {
   return (
-    <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {SPECIMENS.map((item) => (
-        <article
-          key={item.niche}
-          className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0B0B0E]"
-        >
-          <div className="px-4 py-3 text-xs font-medium text-zinc-400">{item.niche}</div>
-
-          <div className="aspect-[4/5] w-full overflow-hidden bg-zinc-950">
+        <article key={item.niche} className="group flex flex-col">
+          <div className="tactile-shadow overflow-hidden rounded-[20px] border border-black/6 bg-[#F5F5F7]">
             <img
               src={item.src}
               alt={item.alt}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+              className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
           </div>
 
-          <p className="p-4 text-sm leading-relaxed text-zinc-300">{item.caption}</p>
+          <div className="mt-3.5 px-0.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[15px] font-semibold text-[#1D1D1F]">{item.niche}</span>
+              <span className="rounded-full bg-[#F2F2F5] px-2.5 py-0.5 text-[11.5px] font-medium text-[#636368]">
+                {item.lever}
+              </span>
+            </div>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#636368]">{item.caption}</p>
+          </div>
         </article>
       ))}
     </div>

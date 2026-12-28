@@ -1,274 +1,204 @@
-import { ArrowUpRight, Check, Gift, ShieldCheck, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  Gift,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
-import { FatigueCalculator } from "@/components/FatigueCalculator";
+import { HeroStoryStage } from "@/components/HeroStoryStage";
+import { MatrixVisualMap } from "@/components/MatrixVisualMap";
 import { CreativeSpecimens } from "@/components/CreativeSpecimens";
+import { CopyDiffShowcase } from "@/components/CopyDiffShowcase";
+import { FatigueCalculator } from "@/components/FatigueCalculator";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { getTelegramLink, TG_MESSAGES, WHATSAPP_URL } from "@/lib/contacts";
 
-const MONTH_STEPS = [
+const SYMPTOM_CARDS = [
   {
-    num: "01",
-    title: "Быстрый старт за 48 часов без ТЗ",
-    text: "Проводим короткий 15-минутный бриф и аудит вашего рекламного кабинета. Уже через двое суток вы получаете первую боевую матрицу 3×3 (9 креативов: 3 угла боли × 3 формата).",
+    symptomTag: "Проблема 1 · Ручное ТЗ",
+    clientPain:
+      "«Дизайнер просит от меня готовый текст и референсы, а потом рисует 5 одинаковых картинок на разных фонах»",
+    adlvrFix:
+      "Проводим 15-минутный голосовой бриф, сами изучаем кабинет и боли клиентов — через 48 часов выдаём 9 разных гипотез.",
   },
   {
-    num: "02",
-    title: "Еженедельный выпуск новых гипотез (27–36 креативов за месяц)",
-    text: "Собираем нативные форматы, твёрдые офферы с цифрами, кейсы и короткие видео-хуки. Каждая следующая пачка опирается на реальные данные открута прошлой недели, а не на догадки.",
+    symptomTag: "Проблема 2 · Выгорание за неделю",
+    clientPain:
+      "«Связка давала дешёвые лиды 6 дней, потом частота выросла до 3, и заявка резко подорожала вдвое»",
+    adlvrFix:
+      "Не ждём неделю перерисовки с нуля: за 24 часа меняем верхний заголовок и первые 2 секунды видео, возвращая дешёвый клик.",
   },
   {
-    num: "03",
-    title: "Быстрое обновление связок против выгорания",
-    text: "Как только лучшая связка начинает проседать по частоте и дорожать в клике — за 24 часа меняем заголовки, первые 2 секунды и углы подачи без долгой перерисовки с нуля.",
-  },
-  {
-    num: "04",
-    title: "Аудит связки «Креатив → Посадка»",
-    text: "Разбираем первый экран вашего сайта, квиза или Telegram-бота и даём точные правки заголовков и оффера, чтобы оплаченные клики превращались в заявки.",
-  },
-  {
-    num: "05",
-    title: "Еженедельная сверка цифр и план тестов для таргетолога",
-    text: "Раз в неделю даём наглядный разбор и понятный протокол сплит-тестов: какие углы победили, что выключаем и что масштабируем дальше.",
+    symptomTag: "Проблема 3 · Разрыв с посадкой",
+    clientPain:
+      "«Таргетолог привёл дешёвые клики, но люди заходят на первый экран сайта или бота и уходят без заявки»",
+    adlvrFix:
+      "Проверяем путь после клика и даём готовый текст первого экрана посадки, чтобы он точно продолжал обещание рекламы.",
   },
 ];
 
 const BONUSES = [
   {
     tag: "Бонус 1 · Внедрение за 20 минут",
-    title: "Готовый текст для первого экрана вашей посадки или бота",
-    text: "Не просто «советы, что поправить», а готовые формулировки заголовка, подзаголовка и призыва к действию, состыкованные с углами рекламы.",
-    separateValue: "Отдельно на рынке: 35 000 ₽",
+    title: "Готовый текст первого экрана сайта, квиза или бота",
+    text: "Готовые формулировки заголовка, буллитов и кнопки, состыкованные с углами рекламы, чтобы клики не сливались.",
+    separateValue: "Отдельно: 35 000 ₽",
   },
   {
-    tag: "Бонус 2 · Защита тестового бюджета",
+    tag: "Бонус 2 · Защита бюджета",
     title: "Одностраничный регламент сплит-тестов для таргетолога",
-    text: "Чёткая инструкция для вашего байера: с каким лимитом запускать матрицу 3×3, по каким цифрам резать слабые связки и как масштабировать лидера.",
-    separateValue: "Отдельно на рынке: 25 000 ₽",
+    text: "Понятные правила запуска матрицы 3×3: лимиты на тест, порог отключения слабых связок и порядок масштабирования.",
+    separateValue: "Отдельно: 25 000 ₽",
   },
   {
     tag: "Бонус 3 · Актив вашей команды",
     title: "База рабочих углов проекта и все модульные исходники",
-    text: "Все найденные рабочие формулировки, болевые заходы и шаблоны остаются у вас навсегда — без привязки и скрытых ограничений.",
-    separateValue: "Отдельно на рынке: 40 000 ₽",
+    text: "Все протестированные смыслы, заголовки и шаблоны остаются у вашего бизнеса навсегда без скрытых ограничений.",
+    separateValue: "Отдельно: 40 000 ₽",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div id="top" className="min-h-screen bg-black text-white">
+    <div id="top" className="min-h-screen bg-white text-[#1D1D1F]">
       <Navbar />
 
       <main>
         {/* =========================================================
-            ЭКРАН 1: ПЕРВЫЙ ЭКРАН — АВАТАР, РЕЗУЛЬТАТ И СКОРОСТЬ
+            SECTION 1: STUCKON-STYLE CENTERED HERO + 5 STORY CARDS
         ========================================================= */}
-        <section className="relative overflow-hidden border-b border-white/[0.08] pt-32 pb-20 sm:pt-40 sm:pb-28">
-          <div className="hero-ambient pointer-events-none absolute inset-0" />
+        <section className="relative overflow-hidden border-b border-[#E5E5EA] pt-14 pb-20 sm:pt-20 sm:pb-28">
+          <div className="hero-stripes pointer-events-none absolute inset-0" />
 
           <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            <p className="text-sm font-medium text-[#C8FF00]">
-              Для проектов с рекламным бюджетом от 300 000 ₽/мес · Meta, Telegram и РСЯ
+            <div className="mx-auto max-w-4xl text-center">
+              <h1 className="text-[38px] leading-[1.04] font-semibold tracking-[-0.04em] text-balance text-[#1D1D1F] sm:text-[58px] lg:text-[72px]">
+                Реклама, которая приносит заявки, а&nbsp;не{" "}
+                <span
+                  aria-hidden="true"
+                  className="pill-shadow animate-bob mx-1 inline-flex items-center rounded-full border border-black/6 bg-white px-3.5 py-2 align-middle sm:px-5 sm:py-2.5"
+                >
+                  <span className="relative flex h-1.5 w-14 items-center rounded-full bg-[#E3E3E8] sm:w-20">
+                    <span className="h-1.5 w-[72%] rounded-full bg-[#1D1D1F]" />
+                    <span className="absolute left-[68%] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-[#1D1D1F] bg-[#C8FF00] shadow-sm sm:h-5 sm:w-5" />
+                  </span>
+                </span>{" "}
+                <span className="inline-block rounded-[18px] bg-[#C8FF00] px-3.5 py-0.5 text-[#1D1D1F]">
+                  выгорает.
+                </span>
+              </h1>
+
+              <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-[1.52] text-[#636368] sm:text-[19px]">
+                Ведём креативную стратегию и&nbsp;каждую неделю выпускаем рабочие связки для Meta,
+                Telegram и&nbsp;РСЯ. Без ваших ТЗ и&nbsp;ручного контроля — первые 9&nbsp;креативов
+                готовы к&nbsp;запуску через 48&nbsp;часов.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
+                <a
+                  href="#pricing"
+                  className="btn-dark-pill inline-flex items-center justify-center rounded-full px-6 py-3.5 text-[16px]"
+                >
+                  Посмотреть условия
+                </a>
+
+                <a
+                  href={getTelegramLink(TG_MESSAGES.freeAudit)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[16px] font-medium text-[#1D1D1F] underline decoration-[#1D1D1F]/30 underline-offset-4 transition-colors hover:decoration-[#1D1D1F]"
+                >
+                  <span>Бесплатный разбор за 24ч</span>
+                  <ChevronRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* 5 Staggered Visual Mechanism Story Cards */}
+            <HeroStoryStage />
+          </div>
+        </section>
+
+        {/* =========================================================
+            SECTION 2: TWO-TONE STATEMENT + SYMPTOM-TO-FIX CARDS
+        ========================================================= */}
+        <section className="border-b border-[#E5E5EA] bg-[#F5F5F7] py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <h2 className="max-w-4xl text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[52px]">
+              <span className="text-[#1D1D1F]">Мы не рисуем «баннеры по&nbsp;ТЗ».</span>{" "}
+              <span className="text-[#636368]">
+                Мы находим, где ваш трафик теряет деньги, и&nbsp;чиним связку целиком.
+              </span>
+            </h2>
+
+            <p className="mt-4 max-w-2xl text-[17px] leading-[1.55] text-[#636368]">
+              Когда заявка дорожает, перекрашивать фон бесполезно. Вот три реальных узла, которые мы
+              закрываем за&nbsp;вас каждый месяц:
             </p>
 
-            <h1 className="mt-4 max-w-4xl text-4xl leading-[1.08] font-bold tracking-[-0.028em] text-balance text-white sm:text-6xl">
-              Останавливаем выгорание рекламы и&nbsp;
-              <span className="text-[#C8FF00]">снижаем цену заявки</span>
-            </h1>
+            {/* 3 Stuckon-style Comment-to-Reply Diagnostic Cards */}
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {SYMPTOM_CARDS.map((card) => (
+                <div
+                  key={card.symptomTag}
+                  className="flex flex-col justify-between rounded-[22px] border border-[#E5E5EA] bg-white p-6 shadow-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#F2F2F5] px-3 py-1 text-[12px] font-medium text-[#636368]">
+                        {card.symptomTag}
+                      </span>
+                      <span className="text-[12px] text-[#6B6B70]">Типичный слив</span>
+                    </div>
 
-            <p className="mt-6 max-w-2xl text-lg leading-[1.6] text-[#B8B8C2] sm:text-xl">
-              Берём на&nbsp;себя смыслы, офферы и&nbsp;еженедельный выпуск рекламных связок
-              без&nbsp;ТЗ и&nbsp;ручного контроля с&nbsp;вашей стороны. Первые 9&nbsp;креативов
-              готовы к&nbsp;запуску уже через 48&nbsp;часов.
-            </p>
+                    <p className="mt-4 text-[15px] leading-relaxed text-[#636368]">
+                      {card.clientPain}
+                    </p>
+                  </div>
 
-            <div className="mt-9 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center">
-              <a
-                href="#pricing"
-                className="btn-lime inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base"
-              >
-                <span>Посмотреть условия и занять место</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                  {/* Indented ADLVR Reply Bubble */}
+                  <div className="mt-5 rounded-2xl border-l-4 border-[#1D1D1F] bg-[#F5F5F7] p-4">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D1D1F]">
+                      Решение ADLVR
+                    </div>
+                    <p className="mt-2 text-[14.5px] leading-snug font-medium text-[#1D1D1F]">
+                      {card.adlvrFix}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================
+            SECTION 3: VISUAL 3x3 MATRIX MAP + 4 FRESH SPECIMENS
+        ========================================================= */}
+        <section id="work" className="border-b border-[#E5E5EA] bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <h2 className="max-w-3xl text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[52px]">
+                <span className="text-[#1D1D1F]">Сначала матрица 3×3 — потом масштаб.</span>{" "}
+                <span className="text-[#636368]">
+                  Девять разных заходов за&nbsp;48&nbsp;часов вместо гадания.
+                </span>
+              </h2>
 
               <a
                 href={getTelegramLink(TG_MESSAGES.freeAudit)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-4 text-base font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06]"
+                className="inline-flex shrink-0 items-center gap-1 text-[16px] font-medium text-[#1D1D1F] underline decoration-[#1D1D1F]/30 underline-offset-4"
               >
-                <span>Бесплатный разбор рекламы за 24ч</span>
-                <ArrowUpRight className="h-4 w-4 text-[#C8FF00]" />
+                <span>Запросить углы под вашу нишу</span>
+                <ChevronRight className="h-4 w-4" />
               </a>
             </div>
 
-            {/* 3 Спокойных факта, обнуляющих знаменатель */}
-            <div className="mt-16 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-3">
-              <div>
-                <div className="num-clean text-3xl font-bold tracking-[-0.02em] text-white">
-                  15 минут
-                </div>
-                <p className="mt-1.5 text-base leading-relaxed text-[#B8B8C2]">
-                  Короткий созвон на старте вместо длинных брифов и написания ТЗ.
-                </p>
-              </div>
-
-              <div>
-                <div className="num-clean text-3xl font-bold tracking-[-0.02em] text-[#C8FF00]">
-                  48 часов
-                </div>
-                <p className="mt-1.5 text-base leading-relaxed text-[#B8B8C2]">
-                  До выхода первой тестовой матрицы из 9 разных рекламных креативов.
-                </p>
-              </div>
-
-              <div>
-                <div className="num-clean text-3xl font-bold tracking-[-0.02em] text-white">
-                  27–36 связок
-                </div>
-                <p className="mt-1.5 text-base leading-relaxed text-[#B8B8C2]">
-                  Выпускаем и обновляем за 30 дней на основе реальных цифр открута.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================
-            ЭКРАН 2: БОЛЬ И ОТСТРОЙКА ОТ РЫНКА (СВЕТЛЫЙ ЭКРАН)
-        ========================================================= */}
-        <section id="why" className="bg-[#F7F7F5] py-24 text-[#0A0A0C] sm:py-32">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <p className="text-sm font-medium text-zinc-500">В чём корень проблемы</p>
-
-            <h2 className="mt-3 max-w-3xl text-3xl leading-[1.12] font-bold tracking-[-0.025em] text-balance text-[#0A0A0C] sm:text-5xl">
-              Почему заявки дорожают, даже когда макеты выглядят «красиво»
-            </h2>
-
-            <p className="mt-5 max-w-2xl text-lg leading-[1.62] text-zinc-600">
-              Через 5–7 дней открута аудитория перестаёт замечать примелькавшийся баннер:
-              кликабельность падает, и&nbsp;рекламный аукцион начинает брать вдвое больше
-              за&nbsp;каждый переход. Просто перекрасить фон здесь уже не&nbsp;помогает.
-            </p>
-
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              {/* Карточка 1: Обычный подход */}
-              <div className="rounded-3xl border border-black/10 bg-white p-8 sm:p-10">
-                <p className="text-sm font-medium text-zinc-500">Обычный дизайн по ТЗ</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.015em] text-[#0A0A0C]">
-                  Рисуют картинки, но ждут все смыслы от вас
-                </h3>
-
-                <ul className="mt-6 space-y-4 text-base leading-relaxed text-zinc-600">
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
-                    <span>
-                      Вы тратите своё время на придумывание заголовков, офферов и заданий дизайнеру
-                    </span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
-                    <span>
-                      В рекламу уходят 5 похожих макетов с одним и тем же нерабочим аргументом
-                    </span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
-                    <span>
-                      Пока неделю рисуют замену выгоревшей связке, бюджет сгорает на дорогих кликах
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Карточка 2: Подход ADLVR */}
-              <div className="rounded-3xl bg-[#0A0A0C] p-8 text-white shadow-xl sm:p-10">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#C8FF00]" />
-                  <p className="text-sm font-medium text-[#C8FF00]">Система ADLVR</p>
-                </div>
-                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.015em] text-white">
-                  Управляем связками от реальных цифр кабинета
-                </h3>
-
-                <ul className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300">
-                  <li className="flex gap-3">
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
-                    <span>
-                      Сами изучаем ваш продукт, статистику открута и настоящие сомнения покупателей
-                    </span>
-                  </li>
-                  <li className="flex gap-3">
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
-                    <span>
-                      Каждую неделю тестируем разные углы боли и форматы, чтобы находить дешёвый лид
-                    </span>
-                  </li>
-                  <li className="flex gap-3">
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
-                    <span>
-                      Обновляем заголовки и первые секунды за 24 часа, не давая связке выгореть
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================
-            ЭКРАН 3: КАЛЬКУЛЯТОР ЦЕНЫ БЕЗДЕЙСТВИЯ (В ЧИСТОМ ДИЗАЙНЕ)
-        ========================================================= */}
-        <section id="calculator" className="border-b border-white/[0.08] bg-black py-24 sm:py-28">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <FatigueCalculator />
-          </div>
-        </section>
-
-        {/* =========================================================
-            ЭКРАН 4: МЕТОД МАТРИЦЫ 3×3 И НАГЛЯДНЫЕ ПРИМЕРЫ
-        ========================================================= */}
-        <section id="approach" className="border-b border-white/[0.08] bg-[#050507] py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <p className="text-sm font-medium text-[#C8FF00]">Примеры и метод</p>
-
-            <h2 className="mt-3 max-w-3xl text-3xl leading-[1.12] font-bold tracking-[-0.025em] text-balance text-white sm:text-5xl">
-              Начинаем с матрицы 3×3 — проверяем 9&nbsp;разных заходов за&nbsp;один тест
-            </h2>
-
-            <p className="mt-5 max-w-2xl text-lg leading-[1.62] text-[#B8B8C2]">
-              Никто заранее не&nbsp;угадает связку-чемпиона в&nbsp;голове. Поэтому в&nbsp;первые
-              48&nbsp;часов мы пересекаем три разных болевых смысла с&nbsp;тремя форматами подачи,
-              чтобы сразу увидеть на&nbsp;цифрах, на&nbsp;что лучше реагирует ваша аудитория.
-            </p>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-3">
-              <div className="rounded-2xl border border-white/10 bg-[#0B0B0E] p-6">
-                <div className="text-sm font-medium text-[#C8FF00]">3 угла боли</div>
-                <h3 className="mt-2 text-lg font-semibold text-white">Разные мотивы к покупке</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#B8B8C2]">
-                  Проверяем страх потери денег, твёрдую рациональную выгоду в цифрах и снятие
-                  главного недоверия к нише.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#0B0B0E] p-6">
-                <div className="text-sm font-medium text-[#C8FF00]">3 формата подачи</div>
-                <h3 className="mt-2 text-lg font-semibold text-white">Пробитие слепоты в ленте</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#B8B8C2]">
-                  Сочетаем нативные макеты, контрастные офферы с фактом и короткие динамичные
-                  видео-хуки.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#0B0B0E] p-6">
-                <div className="text-sm font-medium text-[#C8FF00]">Правило 0,3 секунды</div>
-                <h3 className="mt-2 text-lg font-semibold text-white">Доказательство в кадре</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#B8B8C2]">
-                  Никаких пустых стоковых фото — один крупный предмет или цифра сразу подтверждают
-                  обещание заголовка.
-                </p>
-              </div>
+            <div className="mt-10">
+              <MatrixVisualMap />
             </div>
 
             <CreativeSpecimens />
@@ -276,81 +206,213 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            ЭКРАН 5: ЧТО ВХОДИТ В МЕСЯЦ + 3 БОНУСА-ИНСТРУМЕНТА
+            SECTION 4: STUCKON-STYLE BEFORE/AFTER COPY DIFF EDITOR
         ========================================================= */}
-        <section id="process" className="border-b border-white/[0.08] bg-black py-24 sm:py-32">
+        <section id="editor" className="border-b border-[#E5E5EA] bg-[#F5F5F7] py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="max-w-3xl">
-              <p className="text-sm font-medium text-[#C8FF00]">30 дней комплексной работы</p>
+            <h2 className="max-w-4xl text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[52px]">
+              <span className="text-[#1D1D1F]">
+                Каждый макет и&nbsp;первый экран — как заголовок.
+              </span>{" "}
+              <span className="text-[#636368]">
+                Переключите нишу и&nbsp;посмотрите, как общая вода превращается в&nbsp;заявки.
+              </span>
+            </h2>
 
-              <h2 className="mt-3 text-3xl leading-[1.12] font-bold tracking-[-0.025em] text-balance text-white sm:text-5xl">
-                Что входит в&nbsp;месяц сопровождения под&nbsp;ключ
-              </h2>
-
-              <p className="mt-5 max-w-2xl text-lg leading-[1.62] text-[#B8B8C2]">
-                Вы уделяете 15&nbsp;минут на&nbsp;старте и&nbsp;раз в&nbsp;неделю смотрите короткую
-                сводку по&nbsp;результатам тестов. Всю остальную работу мы забираем на&nbsp;себя.
-              </p>
+            <div className="mt-10">
+              <CopyDiffShowcase />
             </div>
+          </div>
+        </section>
 
-            {/* 5 основных этапов месяца */}
-            <div className="mt-12 divide-y divide-white/10 rounded-3xl border border-white/10 bg-[#0B0B0E] px-6 sm:px-10">
-              {MONTH_STEPS.map((step) => (
-                <div
-                  key={step.num}
-                  className="flex flex-col gap-3 py-7 sm:flex-row sm:items-start sm:gap-8 sm:py-8"
-                >
-                  <span className="num-clean text-2xl font-bold text-[#C8FF00] sm:w-12 sm:pt-0.5">
-                    {step.num}
-                  </span>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold tracking-[-0.015em] text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 max-w-3xl text-base leading-[1.6] text-[#B8B8C2]">
-                      {step.text}
-                    </p>
+        {/* =========================================================
+            SECTION 5: A MONTH WITH ADLVR (TOP-RULED 2x2 + VISUALS + BONUSES)
+        ========================================================= */}
+        <section id="month" className="border-b border-[#E5E5EA] bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <h2 className="max-w-4xl text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[52px]">
+              <span className="text-[#1D1D1F]">Месяц работы с&nbsp;ADLVR.</span>{" "}
+              <span className="text-[#636368]">
+                Понятный ритм из&nbsp;четырёх недель — всего 15&nbsp;минут вашего участия
+                на&nbsp;старте.
+              </span>
+            </h2>
+
+            {/* Stuckon Top-Ruled 2x2 Grid with Mini-UI Visual Digestion Cards */}
+            <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {/* WEEK 1 */}
+              <div className="border-t-2 border-[#1D1D1F] pt-5">
+                <div className="text-[13px] font-medium text-[#6B6B70]">
+                  Неделя 1 · Часы 0–48
+                </div>
+                <h3 className="mt-1.5 text-[24px] font-medium tracking-[-0.02em] text-[#1D1D1F]">
+                  Бриф на 15 минут и запуск матрицы 3×3
+                </h3>
+                <p className="mt-2 text-[16px] leading-[1.55] text-[#636368]">
+                  Разбираем ваш кабинет и первый экран посадки. Через 48 часов отдаём первые 9
+                  боевых креативов (3 угла боли × 3 формата) и регламент залива.
+                </p>
+
+                {/* Visual Aid 1 */}
+                <div className="mt-5 rounded-[18px] border border-[#E5E5EA] bg-[#F5F5F7] p-5">
+                  <div className="flex items-center justify-between text-[13px]">
+                    <span className="font-semibold text-[#1D1D1F]">Путь до первого теста</span>
+                    <span className="num-clean rounded-full bg-[#C8FF00] px-2.5 py-0.5 text-[12px] font-semibold text-[#1D1D1F]">
+                      48 часов
+                    </span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-3 gap-2 text-[12px]">
+                    <div className="rounded-xl bg-white p-3">
+                      <div className="text-[#6B6B70]">От вас</div>
+                      <div className="mt-0.5 font-semibold text-[#1D1D1F]">15 мин звонок</div>
+                    </div>
+                    <div className="rounded-xl bg-white p-3">
+                      <div className="text-[#6B6B70]">Писать ТЗ</div>
+                      <div className="mt-0.5 font-semibold text-[#1D1D1F]">0 страниц</div>
+                    </div>
+                    <div className="rounded-xl bg-[#1D1D1F] p-3 text-white">
+                      <div className="text-zinc-400">На выходе</div>
+                      <div className="mt-0.5 font-semibold text-[#C8FF00]">9 связок</div>
+                    </div>
                   </div>
                 </div>
-              ))}
+              </div>
+
+              {/* WEEK 2 */}
+              <div className="border-t-2 border-[#1D1D1F] pt-5">
+                <div className="text-[13px] font-medium text-[#6B6B70]">
+                  Неделя 2 · Первые цифры
+                </div>
+                <h3 className="mt-1.5 text-[24px] font-medium tracking-[-0.02em] text-[#1D1D1F]">
+                  Сверка с таргетологом и вторая волна гипотез
+                </h3>
+                <p className="mt-2 text-[16px] leading-[1.55] text-[#636368]">
+                  Смотрим реальный CTR и цену лида по первым 9 макетам: отключаем слабые заходы и
+                  выпускаем новую пачку вокруг тех болей, которые дали дешёвые заявки.
+                </p>
+
+                {/* Visual Aid 2 */}
+                <div className="mt-5 rounded-[18px] border border-[#E5E5EA] bg-[#F5F5F7] p-5 space-y-2.5">
+                  <div className="text-[13px] font-semibold text-[#1D1D1F]">
+                    Отбор по цифрам открута (а не на вкус)
+                  </div>
+                  <div className="space-y-2 text-[12.5px]">
+                    <div className="flex items-center gap-3">
+                      <span className="w-28 shrink-0 font-medium text-[#1D1D1F]">Угол сметы</span>
+                      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-white">
+                        <div className="flex h-full w-[82%] items-center bg-[#C8FF00] px-2.5 text-[11.5px] font-semibold text-[#1D1D1F]">
+                          CTR 3,2% · Масштабируем
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="w-28 shrink-0 text-[#636368]">Общий оффер</span>
+                      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-white">
+                        <div className="flex h-full w-[34%] items-center bg-[#E5E5EA] px-2.5 text-[11.5px] text-[#636368]">
+                          0,9% · Стоп
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* WEEK 3 */}
+              <div className="border-t-2 border-[#1D1D1F] pt-5">
+                <div className="text-[13px] font-medium text-[#6B6B70]">
+                  Неделя 3 · Удержание цены заявки
+                </div>
+                <h3 className="mt-1.5 text-[24px] font-medium tracking-[-0.02em] text-[#1D1D1F]">
+                  Модульные замены против выгорания (Ad Fatigue)
+                </h3>
+                <p className="mt-2 text-[16px] leading-[1.55] text-[#636368]">
+                  Как только частота показов на лидере подходит к 2,5–3 — быстро меняем верхние
+                  заголовки, первые 2 секунды видео и визуальный хук без перерисовки с нуля.
+                </p>
+
+                {/* Visual Aid 3 */}
+                <div className="mt-5 rounded-[18px] border border-[#E5E5EA] bg-[#F5F5F7] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+                    <span className="rounded-full bg-[#FDE2E8] px-3 py-1 font-medium text-[#9F1239]">
+                      Частота 2,8 · клик дорожает
+                    </span>
+                    <span className="text-[#6B6B70]">→ за 24 часа →</span>
+                    <span className="rounded-full bg-[#DCFCE7] px-3 py-1 font-semibold text-[#15803D]">
+                      3 новых хука на том же ядре
+                    </span>
+                  </div>
+                  <p className="mt-3 text-[13px] text-[#636368]">
+                    Связка продолжает нести лиды на повышенном бюджете вместо провала в аукционе.
+                  </p>
+                </div>
+              </div>
+
+              {/* WEEK 4 */}
+              <div className="border-t-2 border-[#1D1D1F] pt-5">
+                <div className="text-[13px] font-medium text-[#6B6B70]">
+                  Неделя 4 · Итог месяца (27–36 связок)
+                </div>
+                <h3 className="mt-1.5 text-[24px] font-medium tracking-[-0.02em] text-[#1D1D1F]">
+                  Пакет под масштаб и база рабочих углов
+                </h3>
+                <p className="mt-2 text-[16px] leading-[1.55] text-[#636368]">
+                  Фиксируем связки-победители во всех нужных форматах (4:5, 9:16, 1:1, 16:9),
+                  передаём карту проверенных смыслов и готовим план на следующий месяц.
+                </p>
+
+                {/* Visual Aid 4 */}
+                <div className="mt-5 rounded-[18px] border border-[#E5E5EA] bg-[#F5F5F7] p-5">
+                  <div className="flex flex-wrap gap-2 text-[12px] font-medium">
+                    <span className="rounded-lg bg-white px-3 py-1.5 text-[#1D1D1F] shadow-2xs">
+                      ✓ 27–36 боевых креативов
+                    </span>
+                    <span className="rounded-lg bg-white px-3 py-1.5 text-[#1D1D1F] shadow-2xs">
+                      ✓ Правки 1-го экрана посадки
+                    </span>
+                    <span className="rounded-lg bg-white px-3 py-1.5 text-[#1D1D1F] shadow-2xs">
+                      ✓ База смыслов и исходники
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* 3 Бонуса-инструмента по Хормози (снижают трение и усиливают ценность без скидок) */}
-            <div className="mt-14">
+            {/* 3 Included Bonus Tools Strip */}
+            <div className="mt-16 rounded-[26px] border border-[#E5E5EA] bg-[#F5F5F7] p-7 sm:p-10">
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-sm font-medium text-[#C8FF00]">
-                    Включено бесплатно в месячный формат
-                  </p>
-                  <h3 className="mt-1.5 text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
-                    Три готовых инструмента, чтобы клики не терялись по дороге
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#C8FF00] px-3 py-1 text-[12px] font-semibold text-[#1D1D1F]">
+                    <Gift className="h-3.5 w-3.5" />
+                    <span>Включено бесплатно в месячный формат</span>
+                  </div>
+                  <h3 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-[#1D1D1F] sm:text-[28px]">
+                    Три готовых инструмента, чтобы оплаченные клики не терялись
                   </h3>
                 </div>
-                <p className="num-clean text-sm text-zinc-400">
-                  Суммарная ценность отдельно: 100 000 ₽ → для вас 0 ₽
-                </p>
+                <div className="num-clean text-[14px] font-medium text-[#636368]">
+                  Отдельно на рынке: <span className="line-through">100 000 ₽</span> →{" "}
+                  <strong className="text-[#1D1D1F]">0 ₽ в пакете</strong>
+                </div>
               </div>
 
               <div className="mt-7 grid gap-5 lg:grid-cols-3">
                 {BONUSES.map((bonus) => (
                   <div
                     key={bonus.title}
-                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B0B0E] p-7"
+                    className="flex flex-col justify-between rounded-[20px] border border-[#E5E5EA] bg-white p-6"
                   >
                     <div>
-                      <div className="inline-flex items-center gap-2 text-xs font-medium text-[#C8FF00]">
-                        <Gift className="h-4 w-4" />
-                        <span>{bonus.tag}</span>
-                      </div>
-                      <h4 className="mt-3 text-lg leading-snug font-semibold text-white">
+                      <div className="text-[12.5px] font-medium text-[#3F6212]">{bonus.tag}</div>
+                      <h4 className="mt-2 text-[18px] leading-snug font-semibold text-[#1D1D1F]">
                         {bonus.title}
                       </h4>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#B8B8C2]">{bonus.text}</p>
+                      <p className="mt-2 text-[14.5px] leading-relaxed text-[#636368]">
+                        {bonus.text}
+                      </p>
                     </div>
-
-                    <div className="num-clean mt-6 border-t border-white/10 pt-4 text-xs text-zinc-400">
+                    <div className="num-clean mt-5 border-t border-[#E5E5EA] pt-3.5 text-[13px] text-[#6B6B70]">
                       {bonus.separateValue} ·{" "}
-                      <span className="font-medium text-white">Бесплатно</span>
+                      <span className="font-semibold text-[#1D1D1F]">Бесплатно</span>
                     </div>
                   </div>
                 ))}
@@ -360,145 +422,175 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            ЭКРАН 6: УСЛОВИЯ, ГАРАНТИЯ С УСЛОВИЯМИ И ФИЛЬТР ПРОЕКТОВ
+            SECTION 6: CALCULATOR + PHONE LOCK-SCREEN NOTIFICATIONS
         ========================================================= */}
-        <section id="pricing" className="border-b border-white/[0.08] bg-[#050507] py-24 sm:py-32">
+        <section id="calculator" className="border-b border-[#E5E5EA] bg-[#F5F5F7] py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <p className="text-sm font-medium text-[#C8FF00]">Условия, дефицит и гарантия</p>
-
-            <h2 className="mt-3 max-w-3xl text-3xl leading-[1.12] font-bold tracking-[-0.025em] text-balance text-white sm:text-5xl">
-              Прозрачные форматы старта с&nbsp;двойной защитой от&nbsp;риска
+            <h2 className="max-w-4xl text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[52px]">
+              <span className="text-[#1D1D1F]">
+                Результат в&nbsp;телефоне, а&nbsp;не&nbsp;в&nbsp;отчётах на&nbsp;40&nbsp;слайдов.
+              </span>{" "}
+              <span className="text-[#636368]">
+                Посчитайте, сколько бюджета можно спасти от&nbsp;выгорания уже в&nbsp;этом месяце.
+              </span>
             </h2>
 
-            <p className="mt-5 max-w-2xl text-lg leading-[1.62] text-[#B8B8C2]">
-              Ведём строго не&nbsp;более 4&nbsp;проектов одновременно, чтобы лично погружаться
-              в&nbsp;аналитику каждого кабинета. На&nbsp;ближайшую неделю запуска открыто
-              2&nbsp;свободных места.
-            </p>
+            <div className="mt-12">
+              <FatigueCalculator />
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================
+            SECTION 7: PRICING + VISUAL 50/50 TIMELINE + CTR GUARANTEE
+        ========================================================= */}
+        <section id="pricing" className="border-b border-[#E5E5EA] bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <h2 className="max-w-4xl text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px] lg:text-[52px]">
+              <span className="text-[#1D1D1F]">Прозрачные условия входа.</span>{" "}
+              <span className="text-[#636368]">
+                Двойная защита от&nbsp;риска и&nbsp;не&nbsp;более 4&nbsp;проектов в&nbsp;работе
+                одновременно.
+              </span>
+            </h2>
 
             <div className="mt-12 grid gap-6 lg:grid-cols-12">
-              {/* Главный формат: 1 месяц */}
-              <div className="flex flex-col justify-between rounded-3xl border border-[#C8FF00]/45 bg-[#0B0B0E] p-8 sm:p-10 lg:col-span-7">
+              {/* Flagship 1-Month Card */}
+              <div className="tactile-shadow flex flex-col justify-between rounded-[26px] border-2 border-[#1D1D1F] bg-white p-7 sm:p-10 lg:col-span-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#C8FF00] px-3.5 py-1 text-xs font-semibold text-black">
+                    <span className="rounded-full bg-[#C8FF00] px-3.5 py-1 text-[12.5px] font-semibold text-[#1D1D1F]">
                       Основной формат · 30 дней под ключ
                     </span>
-                    <span className="num-clean text-sm font-medium text-[#C8FF00]">
-                      Открыто 2 из 4 мест на запуск этой недели
+                    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1D1D1F]">
+                      <span className="status-dot-live h-2 w-2 rounded-full" />
+                      Открыто 2 из 4 мест на эту неделю
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
-                    Креативная стратегия и&nbsp;сопровождение трафика
+                  <h3 className="mt-5 text-[26px] leading-tight font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[30px]">
+                    Креативная стратегия и&nbsp;перформанс-сопровождение трафика
                   </h3>
 
                   <div className="mt-5 flex items-baseline gap-3">
-                    <span className="num-clean text-4xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
+                    <span className="num-clean text-[44px] leading-none font-bold tracking-[-0.035em] text-[#1D1D1F] sm:text-[52px]">
                       150 000 ₽
                     </span>
-                    <span className="text-base text-zinc-400">за 30 дней работы</span>
+                    <span className="text-[16px] text-[#636368]">за 30 дней работы</span>
                   </div>
 
-                  {/* Отложенный второй платёж как снятие риска первого месяца */}
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-black/60 p-5">
-                    <div className="text-sm font-semibold text-[#C8FF00]">
-                      Защита первого месяца: этапная оплата 50 / 50 после первых цифр
+                  {/* Visual 2-Step 50/50 Milestone Diagram */}
+                  <div className="mt-6 rounded-2xl border border-[#E5E5EA] bg-[#F5F5F7] p-5">
+                    <div className="text-[13.5px] font-semibold text-[#1D1D1F]">
+                      Безопасный старт 50 / 50 для первого месяца
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#B8B8C2]">
-                      Если заходим впервые, платить всю сумму вперёд не нужно:{" "}
-                      <span className="num-clean font-medium text-white">75 000 ₽</span> на старте,
-                      а вторые <span className="num-clean font-medium text-white">75 000 ₽</span> —
-                      на 14-й день, только когда в кабинете уже крутится первая матрица 3×3, сданы
-                      правки посадки и вы видите первые результаты.
-                    </p>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-xl bg-white p-3.5 border border-black/5">
+                        <div className="text-[11.5px] font-medium text-[#6B6B70]">
+                          Этап 1 · День старта
+                        </div>
+                        <div className="num-clean mt-0.5 text-[18px] font-bold text-[#1D1D1F]">
+                          75 000 ₽
+                        </div>
+                        <div className="mt-1 text-[12.5px] text-[#636368]">
+                          Аудит, текст 1-го экрана посадки и матрица 3×3 за 48 часов
+                        </div>
+                      </div>
+                      <div className="rounded-xl bg-white p-3.5 border border-black/5">
+                        <div className="text-[11.5px] font-medium text-[#3F6212]">
+                          Этап 2 · На 14-й день
+                        </div>
+                        <div className="num-clean mt-0.5 text-[18px] font-bold text-[#1D1D1F]">
+                          75 000 ₽
+                        </div>
+                        <div className="mt-1 text-[12.5px] text-[#636368]">
+                          Только когда вы уже увидели скорость и первые цифры открута
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  <ul className="mt-7 space-y-3.5 text-base text-zinc-200">
+                  <ul className="mt-7 space-y-3 text-[15.5px] text-[#1D1D1F]">
                     <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
-                      <span>Первая матрица 3×3 через 48 часов, всего до 36 связок за месяц</span>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
+                      <span>Первые 9 связок через 48 часов, всего до 27–36 креативов за месяц</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
-                      <span>Обновление выгорающих креативов-лидеров за 24 часа</span>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
+                      <span>Обновление выгорающих связок-лидеров за 24 часа</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
-                      <span>
-                        Все 3 бонуса бесплатно (текст первого экрана, регламент байеру и база углов)
-                      </span>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
+                      <span>Все 3 бонуса бесплатно (текст посадки, регламент байеру, база углов)</span>
                     </li>
                     <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-[#C8FF00]" />
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
                       <span>Сервисная гарантия бесплатной пересборки матрицы по CTR</span>
                     </li>
                   </ul>
                 </div>
 
-                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={getTelegramLink(TG_MESSAGES.retainerSplit)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-lime inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-4 text-base"
-                  >
-                    <span>Занять место в сопровождении</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
+                <a
+                  href={getTelegramLink(TG_MESSAGES.retainerSplit)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-dark-pill mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-[16px]"
+                >
+                  <span>Занять место в сопровождении</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#C8FF00]" />
+                </a>
               </div>
 
-              {/* Второй формат: Тестовый спринт */}
-              <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B0B0E] p-8 sm:p-10 lg:col-span-5">
+              {/* Entry 48h Sprint Card */}
+              <div className="flex flex-col justify-between rounded-[26px] border border-[#E5E5EA] bg-[#F5F5F7] p-7 sm:p-10 lg:col-span-5">
                 <div>
-                  <span className="inline-block rounded-full border border-white/15 px-3.5 py-1 text-xs font-medium text-zinc-300">
-                    Точка входа · 48 часов
+                  <span className="inline-block rounded-full bg-white px-3.5 py-1 text-[12.5px] font-medium text-[#636368] shadow-2xs">
+                    Разовый запуск · 48 часов
                   </span>
 
-                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] text-white">
-                    Боевой спринт «Матрица 3×3»
+                  <h3 className="mt-5 text-[24px] leading-tight font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                    Тестовый спринт «Матрица 3×3»
                   </h3>
 
                   <div className="mt-5 flex items-baseline gap-2.5">
-                    <span className="num-clean text-4xl font-bold tracking-[-0.025em] text-white">
+                    <span className="num-clean text-[40px] leading-none font-bold tracking-[-0.03em] text-[#1D1D1F]">
                       49 000 ₽
                     </span>
-                    <span className="text-sm text-zinc-400">разовый запуск</span>
+                    <span className="text-[14px] text-[#636368]">за спринт</span>
                   </div>
 
-                  <p className="mt-4 text-base leading-relaxed text-[#B8B8C2]">
-                    Подойдёт, если вы хотите сначала проверить нашу скорость и&nbsp;силу гипотез
-                    на&nbsp;одном боевом сплит-тесте.
+                  <p className="mt-4 text-[15.5px] leading-relaxed text-[#636368]">
+                    Чтобы проверить нашу скорость и&nbsp;силу гипотез на&nbsp;одном боевом запуске
+                    перед переходом в&nbsp;месячный трек.
                   </p>
 
-                  <ul className="mt-6 space-y-3 text-base text-zinc-300">
-                    <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-white" />
+                  <ul className="mt-6 space-y-3 text-[15px] text-[#1D1D1F]">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#1D1D1F]" />
                       <span>15-минутный бриф и разбор рекламного кабинета</span>
                     </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-white" />
+                    <li className="flex items-start gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#1D1D1F]" />
                       <span>9 готовых креативов (3 угла боли × 3 формата) за 48 часов</span>
                     </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-white" />
+                    <li className="flex items-start gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#1D1D1F]" />
                       <span>Рекомендации по первому экрану посадки и план теста</span>
                     </li>
                   </ul>
 
-                  <p className="mt-6 rounded-2xl border border-white/10 bg-black/50 p-4 text-sm leading-relaxed text-[#B8B8C2]">
-                    При переходе на месячное сопровождение в течение 7 дней после спринта все{" "}
-                    <span className="num-clean font-medium text-white">49 000 ₽</span> на 100%
-                    зачитываются в стоимость месяца.
-                  </p>
+                  <div className="mt-6 rounded-2xl border border-[#E5E5EA] bg-white p-4 text-[13.5px] leading-relaxed text-[#636368]">
+                    <strong className="font-semibold text-[#1D1D1F]">100% зачёт суммы:</strong> при
+                    переходе на месячное сопровождение в течение 7 дней все 49 000 ₽ полностью
+                    входят в оплату месяца.
+                  </div>
                 </div>
 
                 <a
                   href={getTelegramLink(TG_MESSAGES.sprint48h)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-9 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-base font-semibold text-black transition-colors hover:bg-zinc-200"
+                  className="btn-lime-pill mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-[15.5px]"
                 >
                   <span>Запустить спринт за 48 часов</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -506,78 +598,81 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Сервисная гарантия с прозрачными условиями */}
-            <div className="mt-8 rounded-3xl border border-white/12 bg-[#0B0B0E] p-7 sm:p-9">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#C8FF00]/15 text-[#C8FF00]">
-                  <ShieldCheck className="h-6 w-6" />
+            {/* CTR Service Guarantee Card */}
+            <div className="mt-6 rounded-[24px] border border-[#E5E5EA] bg-[#EAF5EC] p-6 sm:p-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1D1D1F] text-[#C8FF00]">
+                  <ShieldCheck className="h-5 w-5" />
                 </div>
-                <div className="space-y-2">
-                  <h3 className="text-lg font-semibold text-white sm:text-xl">
+                <div>
+                  <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
                     Сервисная гарантия на первый тест: не пробили ваш лучший CTR — вторая матрица
                     3×3 бесплатно
                   </h3>
-                  <p className="text-base leading-relaxed text-[#B8B8C2]">
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#2F4F38]">
                     Если ни один из 9 стартовых креативов не покажет кликабельность выше вашего
                     текущего лучшего объявления, мы бесплатно пересоберём углы боли и выпустим ещё 9
                     новых гипотез за свой счёт.
                   </p>
-                  <p className="pt-1 text-sm text-zinc-400">
-                    Прозрачное условие: запуск всех 9 связок на равномерный тест по нашему
-                    одностраничному регламенту против контрольного креатива в том же кабинете и
-                    доступ к цифрам открута на 5–7 день.
+                  <p className="mt-2 text-[13px] text-[#4A6B53]">
+                    Условие честного замера: равномерный запуск всех 9 связок по одностраничному
+                    регламенту против контрольного креатива в том же кабинете и доступ к цифрам
+                    открута на 5–7 день.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Фильтр квалификации (Позиция силы) */}
+            {/* Clean 2-Column Qualification Filter */}
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
-              <div className="rounded-3xl border border-white/10 bg-[#0B0B0E] p-7 sm:p-8">
-                <p className="text-sm font-medium text-[#C8FF00]">Кому система быстро окупается</p>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-200 sm:text-base">
-                  <li className="flex items-start gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#C8FF00]" />
+              <div className="rounded-[22px] border border-[#E5E5EA] bg-[#F5F5F7] p-6 sm:p-7">
+                <div className="text-[14px] font-semibold text-[#1D1D1F]">
+                  Кому система быстро окупается
+                </div>
+                <ul className="mt-3.5 space-y-2.5 text-[14.5px] leading-relaxed text-[#454549]">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
                     <span>
-                      Бизнесу с рабочим продуктом и рекламным бюджетом от 300 000 ₽ до 10+ млн ₽/мес
+                      Проектам с рабочим продуктом и рекламным бюджетом от 300 000 ₽ до 10+ млн
+                      ₽/мес
                     </span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#C8FF00]" />
+                  <li className="flex items-start gap-2.5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
                     <span>
                       Онлайн-школам, сервисам, недвижимости, клиникам, e-com, B2B и крупным
                       Telegram-воронкам
                     </span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#C8FF00]" />
+                  <li className="flex items-start gap-2.5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#3F6212]" />
                     <span>
-                      Командам, где решения принимаются по цифрам CTR и цены заявки, а не по личным
-                      вкусам
+                      Командам, где решения принимаются по цифрам CTR и цены заявки, а не по вкусам
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-3xl border border-white/10 bg-[#0B0B0E] p-7 sm:p-8">
-                <p className="text-sm font-medium text-zinc-400">С кем мы честно не работаем</p>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-                  <li className="flex items-start gap-3">
-                    <X className="mt-1 h-4 w-4 shrink-0 text-zinc-500" />
+              <div className="rounded-[22px] border border-[#E5E5EA] bg-[#F5F5F7] p-6 sm:p-7">
+                <div className="text-[14px] font-semibold text-[#636368]">
+                  С кем мы честно не работаем
+                </div>
+                <ul className="mt-3.5 space-y-2.5 text-[14.5px] leading-relaxed text-[#636368]">
+                  <li className="flex items-start gap-2.5">
+                    <X className="mt-1 h-4 w-4 shrink-0 text-[#9CA3AF]" />
                     <span>
-                      Проекты без проверенного спроса с тестовым бюджетом 30–50 тыс. ₽ «на последние
-                      деньги»
+                      Запуски без проверенного спроса с бюджетом 30–50 тыс. ₽ «на последние деньги»
                     </span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <X className="mt-1 h-4 w-4 shrink-0 text-zinc-500" />
+                  <li className="flex items-start gap-2.5">
+                    <X className="mt-1 h-4 w-4 shrink-0 text-[#9CA3AF]" />
                     <span>
                       Запросы «нарисуйте 3 баннера строго по нашему тексту и поиграйте со шрифтами»
                     </span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <X className="mt-1 h-4 w-4 shrink-0 text-zinc-500" />
-                    <span>Серые и сомнительные ниши без реальной ценности для покупателя</span>
+                  <li className="flex items-start gap-2.5">
+                    <X className="mt-1 h-4 w-4 shrink-0 text-[#9CA3AF]" />
+                    <span>Серые и сомнительные вертикали без реальной ценности для клиента</span>
                   </li>
                 </ul>
               </div>
@@ -586,99 +681,175 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            ЭКРАН 7: FAQ + ЛЁГКИЙ ПЕРВЫЙ ШАГ (РАЗБОР ЗА 24 ЧАСА)
+            SECTION 8: QUESTION STICKER + FAQ
         ========================================================= */}
-        <section id="faq" className="bg-black py-24 sm:py-32">
+        <section id="faq" className="border-b border-[#E5E5EA] bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-4xl px-5 sm:px-8">
-            <p className="text-sm font-medium text-[#C8FF00]">Ответы на частые вопросы</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-              Коротко о главном перед стартом
+            <h2 className="text-[32px] leading-[1.08] font-medium tracking-[-0.035em] text-balance sm:text-[46px]">
+              <span className="text-[#1D1D1F]">Коротко о&nbsp;главном.</span>{" "}
+              <span className="text-[#636368]">Ответы до&nbsp;старта — или спросите ниже.</span>
             </h2>
 
             <div className="mt-10">
               <FaqAccordion />
             </div>
+          </div>
+        </section>
 
-            {/* Финальный блок лёгкого входа */}
-            <div className="mt-16 rounded-3xl border border-white/12 bg-[#0B0B0E] p-8 text-center sm:p-14">
-              <p className="text-sm font-medium text-[#C8FF00]">Бесплатный разбор за 24 часа</p>
+        {/* =========================================================
+            SECTION 9: STUCKON ASYMMETRIC CLOSING SPLIT + COUNTDOWN CARD
+        ========================================================= */}
+        <section className="border-b border-[#E5E5EA] bg-[#F5F5F7] py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h2 className="text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-[#1D1D1F] sm:text-[50px]">
+                  Ваша реклама уже крутится.{" "}
+                  <span className="inline-block rounded-2xl bg-[#C8FF00] px-3 py-0.5">
+                    Сделайте её выгодной.
+                  </span>
+                </h2>
 
-              <h2 className="mx-auto mt-3 max-w-2xl text-3xl leading-[1.12] font-bold tracking-[-0.025em] text-balance text-white sm:text-4xl">
-                Пришлите 2–3 ваших креатива — покажем, где теряются заявки
-              </h2>
+                <p className="mt-5 max-w-xl text-[17px] leading-[1.55] text-[#636368]">
+                  Пришлите в&nbsp;Telegram 2–3 ваших текущих креатива и&nbsp;ссылку на&nbsp;посадку
+                  — за&nbsp;24&nbsp;часа бесплатно разберём точки утечки бюджета и&nbsp;предложим
+                  3&nbsp;свежих угла для нового теста.
+                </p>
 
-              <p className="mx-auto mt-4 max-w-xl text-base leading-[1.6] text-[#B8B8C2] sm:text-lg">
-                Разберём текущую рекламу и&nbsp;первый экран вашей посадки, после чего предложим
-                3&nbsp;свежих угла для нового теста. Спокойно и&nbsp;без навязчивых продаж.
-              </p>
+                <div className="mt-8 flex flex-wrap items-center gap-5">
+                  <a
+                    href={getTelegramLink(TG_MESSAGES.freeAudit)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-dark-pill inline-flex items-center gap-2 rounded-full px-7 py-4 text-[16px]"
+                  >
+                    <span>Получить бесплатный разбор в Telegram</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#C8FF00]" />
+                  </a>
 
-              <div className="mt-8 flex justify-center">
-                <a
-                  href={getTelegramLink(TG_MESSAGES.freeAudit)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-lime inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base"
-                >
-                  <span>Прислать рекламу на разбор в Telegram</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[15px] font-medium text-[#636368] transition-colors hover:text-[#1D1D1F]"
+                  >
+                    <span>Написать в WhatsApp</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
 
-              <p className="mt-5 text-sm text-zinc-500">
-                Нет Telegram?{" "}
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-300 underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#C8FF00]"
-                >
-                  Написать в WhatsApp
-                </a>
-              </p>
+              {/* Right: Stuckon-inspired Live Slot & Turnaround Countdown Sticker Card */}
+              <div className="flex justify-center lg:col-span-5 lg:justify-end">
+                <div className="tactile-shadow w-full max-w-[340px] rounded-[24px] border border-black/6 bg-[#1D1D1F] p-6 text-white">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[#C8FF00] text-[12px] font-bold text-[#1D1D1F]">
+                        A
+                      </span>
+                      <span className="text-[13.5px] font-semibold">adlvr.com</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-0.5 text-[11.5px] font-medium text-[#C8FF00]">
+                      <span className="status-dot-live h-1.5 w-1.5 rounded-full" />2 / 4 слота
+                    </span>
+                  </div>
+
+                  {/* Inner Countdown Sticker */}
+                  <div className="mt-6 rounded-[18px] bg-[#FBEFE3] p-4 text-[#1D1D1F]">
+                    <div className="text-[13px] font-semibold">До выхода первой матрицы 3×3</div>
+                    <div className="num-clean mt-3 grid grid-cols-3 gap-2 text-center">
+                      <div className="rounded-[10px] bg-[#F4DEC9] py-2">
+                        <div className="text-[22px] font-bold">15</div>
+                        <div className="text-[10.5px] text-[#6B6B70]">мин бриф</div>
+                      </div>
+                      <div className="rounded-[10px] bg-[#F4DEC9] py-2">
+                        <div className="text-[22px] font-bold">48</div>
+                        <div className="text-[10.5px] text-[#6B6B70]">часов</div>
+                      </div>
+                      <div className="rounded-[10px] bg-[#1D1D1F] py-2 text-[#C8FF00]">
+                        <div className="text-[22px] font-bold">9</div>
+                        <div className="text-[10.5px] text-zinc-300">креативов</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-[12.5px] leading-relaxed text-zinc-400">
+                    Никаких длинных анкет: 15 минут созвона сегодня — готовая тестовая матрица уже
+                    послезавтра.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       {/* =========================================================
-          ЛАКОНИЧНЫЙ ФУТЕР
+          STUCKON-STYLE EDITORIAL FOOTER
       ========================================================= */}
-      <footer className="border-t border-white/[0.08] bg-black py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div>
-            <div className="flex items-center gap-1 text-lg font-bold tracking-[-0.03em] text-white">
-              <span>ADLVR</span>
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C8FF00]" />
+      <footer className="bg-white py-12">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-8 pb-8 sm:flex-row sm:items-start">
+            <div className="max-w-xs">
+              <div className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+                <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-[7px] bg-[#1D1D1F]">
+                  <span className="h-2 w-2 rounded-full bg-[#C8FF00]" />
+                  <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-tl-[5px] bg-[#C8FF00]" />
+                </span>
+                <span>ADLVR</span>
+              </div>
+              <p className="mt-2.5 text-[14px] leading-relaxed text-[#636368]">
+                Креативная стратегия и еженедельный выпуск рекламных связок для Meta, Telegram и
+                РСЯ.
+              </p>
             </div>
-            <p className="mt-1 text-sm text-zinc-500">
-              Креативная стратегия и рекламные связки для Meta, Telegram и РСЯ
-            </p>
+
+            <div className="flex flex-wrap gap-12 text-[14px]">
+              <div className="space-y-2.5">
+                <div className="font-semibold text-[#1D1D1F]">Разделы</div>
+                <div className="flex flex-col gap-2 text-[#636368]">
+                  <a href="#work" className="hover:text-[#1D1D1F]">
+                    Матрица 3×3 и примеры
+                  </a>
+                  <a href="#editor" className="hover:text-[#1D1D1F]">
+                    Разбор «Было → Стало»
+                  </a>
+                  <a href="#month" className="hover:text-[#1D1D1F]">
+                    Месяц работы
+                  </a>
+                  <a href="#pricing" className="hover:text-[#1D1D1F]">
+                    Условия и гарантия
+                  </a>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="font-semibold text-[#1D1D1F]">Связь</div>
+                <div className="flex flex-col gap-2 text-[#636368]">
+                  <a
+                    href={getTelegramLink(TG_MESSAGES.freeAudit)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#1D1D1F] hover:underline"
+                  >
+                    Telegram @d4nelss ›
+                  </a>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#1D1D1F]"
+                  >
+                    WhatsApp (резерв)
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-400">
-            <a href="#why" className="transition-colors hover:text-white">
-              Позиция
-            </a>
-            <a href="#calculator" className="transition-colors hover:text-white">
-              Калькулятор
-            </a>
-            <a href="#approach" className="transition-colors hover:text-white">
-              Примеры
-            </a>
-            <a href="#process" className="transition-colors hover:text-white">
-              Что входит
-            </a>
-            <a href="#pricing" className="transition-colors hover:text-white">
-              Условия
-            </a>
-            <a
-              href={getTelegramLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[#C8FF00] transition-opacity hover:opacity-80"
-            >
-              Telegram @d4nelss
-            </a>
+          <div className="flex flex-col justify-between gap-3 border-t border-[#E5E5EA] pt-6 text-[13px] text-[#6B6B70] sm:flex-row">
+            <span>© 2026 ADLVR · adlvr.com</span>
+            <span>Первая матрица 3×3 за 48 часов · До 36 боевых связок в месяц</span>
           </div>
         </div>
       </footer>

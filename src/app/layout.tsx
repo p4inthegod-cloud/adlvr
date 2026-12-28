@@ -10,7 +10,7 @@ const onest = Onest({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://adlvr.com"),
   title: "ADLVR — Креативная стратегия и рекламные связки под ключ",
   description:
-    "30 дней работы по креативной стратегии и выпуску рекламных связок для Meta, Telegram и РСЯ без ТЗ. Первая матрица 3×3 через 48 часов, до 36 креативов в месяц и защита от выгорания рекламы.",
+    "30 дней комплексной работы по креативной стратегии и выпуску рекламных связок для Meta, Telegram и РСЯ без ТЗ. Первая матрица 3×3 через 48 часов, до 36 креативов в месяц и защита от выгорания рекламы.",
   openGraph: {
     title: "ADLVR — Креативная стратегия и перформанс-сопровождение трафика",
     description:
-      "Останавливаем выгорание рекламы и снижаем цену заявки без ТЗ. Первые 9 связок готовы к запуску через 48 часов.",
+      "Реклама, которая приносит заявки, а не выгорает. Первая матрица 3×3 через 48 часов без вашего ТЗ.",
     url: "https://adlvr.com",
     siteName: "ADLVR",
     locale: "ru_RU",
@@ -44,7 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={onest.variable}>
-      <body className="min-h-screen bg-black text-white antialiased selection:bg-[#C8FF00] selection:text-black">
+      <body className="min-h-screen bg-white text-[#1D1D1F] antialiased selection:bg-[#C8FF00] selection:text-[#1D1D1F]">
         {children}
       </body>
     </html>

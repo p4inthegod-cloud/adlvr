@@ -17,11 +17,11 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#000000",
-          color: "#FFFFFF",
-          padding: "68px 76px",
+          backgroundColor: "#FFFFFF",
+          color: "#1D1D1F",
+          padding: "64px 74px",
           fontFamily: "sans-serif",
-          border: "2px solid #1C1C21",
+          border: "2px solid #E5E5EA",
         }}
       >
         <div
@@ -32,26 +32,38 @@ export default function OpenGraphImage() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <span style={{ fontSize: "38px", fontWeight: 700, letterSpacing: "-0.03em" }}>
-              ADLVR
-            </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
-                width: "10px",
-                height: "10px",
-                borderRadius: "999px",
-                backgroundColor: "#C8FF00",
-                marginTop: "10px",
+                width: "38px",
+                height: "38px",
+                borderRadius: "10px",
+                backgroundColor: "#1D1D1F",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
-            />
+            >
+              <div
+                style={{
+                  width: "12px",
+                  height: "12px",
+                  borderRadius: "999px",
+                  backgroundColor: "#C8FF00",
+                }}
+              />
+            </div>
+            <span style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-0.03em" }}>
+              ADLVR
+            </span>
           </div>
+
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              backgroundColor: "#C8FF00",
-              color: "#09090B",
+              backgroundColor: "#1D1D1F",
+              color: "#FFFFFF",
               padding: "10px 22px",
               borderRadius: "999px",
               fontSize: "17px",
@@ -62,28 +74,40 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "980px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "1000px" }}>
           <div
             style={{
-              fontSize: "60px",
+              fontSize: "62px",
               fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: "-0.025em",
+              lineHeight: 1.06,
+              letterSpacing: "-0.03em",
               display: "flex",
               flexDirection: "column",
             }}
           >
-            <span>Останавливаем выгорание рекламы</span>
-            <span style={{ color: "#C8FF00" }}>и снижаем цену заявки без ТЗ</span>
+            <span>Реклама, которая приносит заявки,</span>
+            <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+              <span style={{ color: "#636368" }}>а не</span>
+              <span
+                style={{
+                  backgroundColor: "#C8FF00",
+                  color: "#1D1D1F",
+                  padding: "2px 20px",
+                  borderRadius: "18px",
+                }}
+              >
+                выгорает.
+              </span>
+            </div>
           </div>
           <div
             style={{
-              fontSize: "26px",
-              color: "#B8B8C2",
+              fontSize: "25px",
+              color: "#636368",
               lineHeight: 1.45,
             }}
           >
-            Первая матрица 3×3 через 48 часов · До 36 связок в месяц под ключ
+            15 минут на бриф без ТЗ → первая матрица 3×3 через 48 часов · До 36 связок в месяц
           </div>
         </div>
 
@@ -92,14 +116,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #232329",
-            paddingTop: "26px",
-            fontSize: "21px",
-            color: "#D4D4D8",
+            borderTop: "1px solid #E5E5EA",
+            paddingTop: "24px",
+            fontSize: "20px",
+            color: "#636368",
           }}
         >
-          <span>15 минут на старте → запуск за 48 часов</span>
-          <span style={{ color: "#C8FF00", fontWeight: 600 }}>adlvr.com</span>
+          <span>Креативная стратегия и сопровождение трафика под ключ</span>
+          <span style={{ color: "#1D1D1F", fontWeight: 700 }}>adlvr.com</span>
         </div>
       </div>
     ),

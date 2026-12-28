@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #000000;
-  --surface: #0b0b0e;
-  --paper: #f7f7f5;
-  --ink: #0a0a0c;
-  --fg: #ffffff;
-  --fg-body: #b8b8c2;
+  --canvas: #ffffff;
+  --surface-alt: #f5f5f7;
+  --surface-pill: #f2f2f5;
+  --border-hairline: #e5e5ea;
+  --ink: #1d1d1f;
+  --ink-muted: #636368;
+  --ink-caption: #6b6b70;
   --lime: #c8ff00;
-  --lime-hover: #d7ff3b;
+  --lime-soft: #ecfccb;
+  --lime-deep: #3f6212;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #1d1d1f;
 }
 
 body {
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #1d1d1f;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-feature-settings: "kern" 1;
   -webkit-font-smoothing: antialiased;
@@ -29,84 +31,177 @@ body {
 
 ::selection {
   background: #c8ff00;
-  color: #000000;
+  color: #1d1d1f;
 }
 
 .num-clean {
   font-variant-numeric: tabular-nums;
 }
 
-/* Soft ambient hero light without technical clutter */
-.hero-ambient {
-  background: radial-gradient(
-    760px 420px at 50% 0%,
-    rgba(200, 255, 0, 0.085) 0%,
-    rgba(200, 255, 0, 0.015) 52%,
-    transparent 80%
+/* Stuckon-style subtle 45deg diagonal hairline stripe canvas behind Hero */
+.hero-stripes {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(29, 29, 31, 0.028) 0px,
+    rgba(29, 29, 31, 0.028) 1px,
+    transparent 1px,
+    transparent 11px
   );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
 }
 
-/* Primary Lime CTA */
-.btn-lime {
-  background-color: #c8ff00;
-  color: #09090b;
-  font-weight: 600;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease,
-    box-shadow 0.18s ease;
-  box-shadow: 0 10px 30px -10px rgba(200, 255, 0, 0.3);
+/* Tactile floating card shadows */
+.tactile-shadow {
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.16), 0 2px 10px -3px rgba(0, 0, 0, 0.05);
 }
 
-.btn-lime:hover {
-  background-color: #d7ff3b;
+.pill-shadow {
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.24), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+}
+
+/* Stuckon dark primary pill CTA */
+.btn-dark-pill {
+  background-color: #1d1d1f;
+  color: #ffffff;
+  font-weight: 500;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-dark-pill:hover {
+  opacity: 0.86;
   transform: translateY(-1px);
-  box-shadow: 0 14px 36px -8px rgba(200, 255, 0, 0.42);
 }
 
-.btn-lime:active {
-  transform: translateY(0);
+/* Lime tactile CTA */
+.btn-lime-pill {
+  background-color: #c8ff00;
+  color: #1d1d1f;
+  font-weight: 600;
+  border: 1px solid rgba(29, 29, 31, 0.08);
+  transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Clean Range Slider in Lime & Monochrome */
-input[type="range"].lime-slider {
+.btn-lime-pill:hover {
+  background-color: #d4ff33;
+  transform: translateY(-1px);
+}
+
+/* Gentle floating bob on inline hero slider pill */
+@keyframes skBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bob {
+  animation: skBob 3.6s ease-in-out infinite;
+}
+
+/* Expanding pulse ring on live status dot */
+@keyframes skPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.status-dot-live {
+  background-color: #22c55e;
+  animation: skPulse 2.2s infinite;
+}
+
+/* Blinking editor caret */
+@keyframes skCaret {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0;
+  }
+}
+
+.editor-caret {
+  animation: skCaret 1.1s infinite;
+}
+
+/* Typing indicator bounce */
+@keyframes skDot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: skDot 1.1s infinite 0s;
+}
+.typing-dot-2 {
+  animation: skDot 1.1s infinite 0.16s;
+}
+.typing-dot-3 {
+  animation: skDot 1.1s infinite 0.32s;
+}
+
+/* Clean Light-Mode Tactile Range Slider */
+input[type="range"].tactile-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.14);
+  height: 8px;
+  background: #e3e3e8;
   border-radius: 999px;
   outline: none;
   cursor: pointer;
 }
 
-input[type="range"].lime-slider::-webkit-slider-thumb {
+input[type="range"].tactile-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #c8ff00;
-  border: 3px solid #09090b;
-  box-shadow: 0 0 0 2px #c8ff00, 0 4px 14px rgba(200, 255, 0, 0.4);
+  background: #ffffff;
+  border: 2px solid #1d1d1f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
 
-input[type="range"].lime-slider::-webkit-slider-thumb:hover {
+input[type="range"].tactile-slider::-webkit-slider-thumb:hover {
   transform: scale(1.1);
 }
 
-input[type="range"].lime-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+input[type="range"].tactile-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #c8ff00;
-  border: 3px solid #09090b;
-  box-shadow: 0 0 0 2px #c8ff00;
+  background: #ffffff;
+  border: 2px solid #1d1d1f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-bob,
+  .status-dot-live,
+  .editor-caret {
+    animation: none;
   }
 }
