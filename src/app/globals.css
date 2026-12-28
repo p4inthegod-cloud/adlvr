@@ -2,20 +2,13 @@
 
 :root {
   --bg: #000000;
-  --surface: #0a0a0c;
-  --surface-elevated: #111115;
-  --paper: #f6f6f3;
-  --ink: #09090b;
+  --surface: #0b0b0e;
+  --paper: #f7f7f5;
+  --ink: #0a0a0c;
   --fg: #ffffff;
-  --fg-muted: #a1a1aa;
-  --fg-subtle: #71717a;
-  --line: rgba(255, 255, 255, 0.10);
-  --line-strong: rgba(255, 255, 255, 0.20);
-  --line-dark: rgba(9, 9, 11, 0.12);
+  --fg-body: #b8b8c2;
   --lime: #c8ff00;
-  --lime-hover: #d8ff38;
-  --lime-soft: rgba(200, 255, 0, 0.09);
-  --lime-border: rgba(200, 255, 0, 0.36);
+  --lime-hover: #d7ff3b;
 }
 
 html {
@@ -28,6 +21,7 @@ body {
   background-color: #000000;
   color: #ffffff;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "kern" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -38,111 +32,42 @@ body {
   color: #000000;
 }
 
-.font-mono-tech {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.num-clean {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Architectural Swiss micro-grid for Hero */
-.bg-swiss-grid {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
+/* Soft ambient hero light without technical clutter */
+.hero-ambient {
+  background: radial-gradient(
+    760px 420px at 50% 0%,
+    rgba(200, 255, 0, 0.085) 0%,
+    rgba(200, 255, 0, 0.015) 52%,
+    transparent 80%
+  );
 }
 
-/* Subtle Lime ambient spotlight */
-.hero-lime-glow {
-  background: radial-gradient(620px circle at 50% 0%, rgba(200, 255, 0, 0.11), rgba(200, 255, 0, 0.02) 45%, transparent 75%);
-}
-
-/* Lime CTA button with crisp micro-interaction */
+/* Primary Lime CTA */
 .btn-lime {
   background-color: #c8ff00;
-  color: #050506;
+  color: #09090b;
   font-weight: 600;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
-  box-shadow: 0 0 0 1px rgba(200, 255, 0, 0.5), 0 10px 32px -8px rgba(200, 255, 0, 0.28);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease,
+    box-shadow 0.18s ease;
+  box-shadow: 0 10px 30px -10px rgba(200, 255, 0, 0.3);
 }
 
 .btn-lime:hover {
-  background-color: #d8ff38;
+  background-color: #d7ff3b;
   transform: translateY(-1px);
-  box-shadow: 0 0 0 1px rgba(216, 255, 56, 0.7), 0 14px 38px -6px rgba(200, 255, 0, 0.40);
+  box-shadow: 0 14px 36px -8px rgba(200, 255, 0, 0.42);
 }
 
 .btn-lime:active {
   transform: translateY(0);
 }
 
-/* Animated Lime Pulse Dot */
-@keyframes pulse-lime {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.88);
-  }
-}
-
-.dot-pulse-lime {
-  animation: pulse-lime 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Flagship card subtle top beam */
-.flagship-card {
-  position: relative;
-  background: linear-gradient(180deg, rgba(200, 255, 0, 0.06) 0%, rgba(15, 15, 19, 0.96) 28%, #0a0a0d 100%);
-  border: 1px solid rgba(200, 255, 0, 0.38);
-  box-shadow: 0 24px 64px -24px rgba(200, 255, 0, 0.14);
-}
-
-/* Custom Range Slider in Lime & Monochrome */
-input[type="range"].lime-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  outline: none;
-}
-
-input[type="range"].lime-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #c8ff00;
-  border: 2px solid #000000;
-  box-shadow: 0 0 0 2px #c8ff00, 0 4px 14px rgba(200, 255, 0, 0.45);
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-input[type="range"].lime-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-input[type="range"].lime-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #c8ff00;
-  border: 2px solid #000000;
-  box-shadow: 0 0 0 2px #c8ff00;
-  cursor: pointer;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .dot-pulse-lime {
-    animation: none;
   }
 }

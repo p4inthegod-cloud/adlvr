@@ -19,9 +19,9 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           backgroundColor: "#000000",
           color: "#FFFFFF",
-          padding: "64px 72px",
+          padding: "68px 76px",
           fontFamily: "sans-serif",
-          border: "2px solid #1F1F23",
+          border: "2px solid #1C1C21",
         }}
       >
         <div
@@ -32,71 +32,58 @@ export default function OpenGraphImage() {
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <span style={{ fontSize: "38px", fontWeight: 700, letterSpacing: "-0.03em" }}>
+              ADLVR
+            </span>
             <div
               style={{
-                display: "flex",
-                alignItems: "center",
-                fontSize: "40px",
-                fontWeight: 800,
-                letterSpacing: "-0.04em",
+                width: "10px",
+                height: "10px",
+                borderRadius: "999px",
+                backgroundColor: "#C8FF00",
+                marginTop: "10px",
               }}
-            >
-              <span>ADLVR</span>
-              <span style={{ color: "#C8FF00", marginLeft: "4px" }}>/</span>
-            </div>
-            <div
-              style={{
-                fontSize: "16px",
-                color: "#A1A1AA",
-                borderLeft: "1px solid #27272A",
-                paddingLeft: "16px",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-              }}
-            >
-              CREATIVE STRATEGY &amp; TRAFFIC LEVERAGE
-            </div>
+            />
           </div>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               backgroundColor: "#C8FF00",
-              color: "#000000",
-              padding: "10px 20px",
+              color: "#09090B",
+              padding: "10px 22px",
               borderRadius: "999px",
-              fontSize: "16px",
-              fontWeight: 700,
-              letterSpacing: "0.03em",
+              fontSize: "17px",
+              fontWeight: 600,
             }}
           >
-            МАТРИЦА 3×3 ЗА 48 ЧАСОВ
+            Meta · Telegram · РСЯ
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "980px" }}>
           <div
             style={{
-              fontSize: "62px",
-              fontWeight: 800,
-              lineHeight: 1.06,
-              letterSpacing: "-0.035em",
+              fontSize: "60px",
+              fontWeight: 700,
+              lineHeight: 1.08,
+              letterSpacing: "-0.025em",
               display: "flex",
               flexDirection: "column",
             }}
           >
             <span>Останавливаем выгорание рекламы</span>
-            <span style={{ color: "#C8FF00" }}>и снижаем цену заявки без ТЗ.</span>
+            <span style={{ color: "#C8FF00" }}>и снижаем цену заявки без ТЗ</span>
           </div>
           <div
             style={{
               fontSize: "26px",
-              color: "#A1A1AA",
-              lineHeight: 1.4,
+              color: "#B8B8C2",
+              lineHeight: 1.45,
             }}
           >
-            30 дней креативной стратегии и производства связок под ключ для Meta, Telegram и РСЯ.
+            Первая матрица 3×3 через 48 часов · До 36 связок в месяц под ключ
           </div>
         </div>
 
@@ -105,20 +92,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #27272A",
-            paddingTop: "28px",
-            fontSize: "20px",
+            borderTop: "1px solid #232329",
+            paddingTop: "26px",
+            fontSize: "21px",
             color: "#D4D4D8",
           }}
         >
-          <div style={{ display: "flex", gap: "36px" }}>
-            <span>15 мин бриф → старт 48ч</span>
-            <span style={{ color: "#52525B" }}>•</span>
-            <span>27–36 связок / мес</span>
-            <span style={{ color: "#52525B" }}>•</span>
-            <span>Гарантия пробития CTR</span>
-          </div>
-          <div style={{ color: "#C8FF00", fontWeight: 700 }}>adlvr.com</div>
+          <span>15 минут на старте → запуск за 48 часов</span>
+          <span style={{ color: "#C8FF00", fontWeight: 600 }}>adlvr.com</span>
         </div>
       </div>
     ),
