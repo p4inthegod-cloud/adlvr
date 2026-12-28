@@ -6,8 +6,9 @@ import { getTelegramLink, TG_MESSAGES } from "@/lib/contacts";
 
 const NAV_ITEMS = [
   { label: "Почему дорожает лид", href: "#why" },
-  { label: "Примеры и метод", href: "#approach" },
-  { label: "Что входит в месяц", href: "#process" },
+  { label: "Калькулятор", href: "#calculator" },
+  { label: "Примеры", href: "#approach" },
+  { label: "Что входит", href: "#process" },
   { label: "Условия и цены", href: "#pricing" },
   { label: "Вопросы", href: "#faq" },
 ];
@@ -28,7 +29,7 @@ export function Navbar() {
         </a>
 
         {/* Calm Desktop Navigation */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Навигация">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Навигация">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -58,7 +59,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-zinc-950 text-white md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-zinc-950 text-white lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -66,7 +67,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen ? (
-        <div className="border-t border-white/10 bg-black px-5 pt-4 pb-6 md:hidden">
+        <div className="border-t border-white/10 bg-black px-5 pt-4 pb-6 lg:hidden">
           <nav className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a

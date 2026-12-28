@@ -66,6 +66,45 @@ body {
   transform: translateY(0);
 }
 
+/* Clean Range Slider in Lime & Monochrome */
+input[type="range"].lime-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].lime-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c8ff00;
+  border: 3px solid #09090b;
+  box-shadow: 0 0 0 2px #c8ff00, 0 4px 14px rgba(200, 255, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].lime-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].lime-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c8ff00;
+  border: 3px solid #09090b;
+  box-shadow: 0 0 0 2px #c8ff00;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
